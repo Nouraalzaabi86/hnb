@@ -1,0 +1,113 @@
+// reactions.js
+
+const reactionDatabase = {
+    "sodium + chlorine": {
+        equation: "2Na + Cl₂ → 2NaCl",
+        products: [
+            { name: "Sodium Chloride", formula: "NaCl", confidence: 99 }
+        ],
+        mechanism: [
+            "Electron transfer from sodium to chlorine",
+            "Formation of Na⁺ and Cl⁻ ions",
+            "Crystallization into ionic lattice"
+        ]
+    },
+    "hydrogen + oxygen": {
+        equation: "2H₂ + O₂ → 2H₂O",
+        products: [
+            { name: "Water", formula: "H₂O", confidence: 99 }
+        ],
+        mechanism: [
+            "Bond breaking in H₂ and O₂ molecules",
+            "Formation of reactive radicals",
+            "Recombination to form water"
+        ]
+    },
+    "iron + oxygen": {
+        equation: "4Fe + 3O₂ → 2Fe₂O₃",
+        products: [
+            { name: "Iron(III) Oxide", formula: "Fe₂O₃", confidence: 98 }
+        ],
+        mechanism: [
+            "Oxidation of Fe atoms to Fe³⁺",
+            "Reaction with O₂ to form oxide layer",
+            "Progressive rust formation"
+        ]
+    },
+    "methane + chlorine": {
+        equation: "CH₄ + Cl₂ → CH₃Cl + HCl (under UV light)",
+        products: [
+            { name: "Chloromethane", formula: "CH₃Cl", confidence: 95 },
+            { name: "Hydrogen Chloride", formula: "HCl", confidence: 95 }
+        ],
+        mechanism: [
+            "UV light initiates radical formation",
+            "Cl• abstracts H from CH₄",
+            "Formation of CH₃• radical",
+            "Recombination forming CH₃Cl"
+        ]
+    },
+    "ethanol + oxygen": {
+        equation: "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O",
+        products: [
+            { name: "Carbon Dioxide", formula: "CO₂", confidence: 99 },
+            { name: "Water", formula: "H₂O", confidence: 99 }
+        ],
+        mechanism: [
+            "Oxidation of ethanol to acetaldehyde",
+            "Further oxidation to CO₂ and H₂O"
+        ]
+    },
+    "ethanol + hcl": {
+        equation: "C₂H₅OH + HCl → C₂H₅Cl + H₂O",
+        products: [
+            { name: "Ethyl Chloride", formula: "C₂H₅Cl", confidence: 96 },
+            { name: "Water", formula: "H₂O", confidence: 97 }
+        ],
+        mechanism: [
+            "Protonation of alcohol oxygen",
+            "Formation of carbocation intermediate",
+            "Nucleophilic attack by Cl⁻"
+        ]
+    },
+    "calcium + water": {
+        equation: "Ca + 2H₂O → Ca(OH)₂ + H₂",
+        products: [
+            { name: "Calcium Hydroxide", formula: "Ca(OH)₂", confidence: 95 },
+            { name: "Hydrogen Gas", formula: "H₂", confidence: 95 }
+        ],
+        mechanism: [
+            "Oxidation of calcium to Ca²⁺",
+            "Reduction of water to H₂",
+            "Formation of hydroxide"
+        ]
+    }
+};
+
+// === Logic ===
+function findReactionMatch(reactants) {
+    const key = reactants.sort().join(" + ");
+    for (const [r, data] of Object.entries(reactionDatabase)) {
+        const reactArray = r.split(" + ").map(x => x.trim());
+        if (reactArray.every(x => key.includes(x))) {
+            return data;
+        }
+    }
+    return generateGenericPrediction(reactants);
+}
+
+function generateGenericPrediction(reactants) {
+    return {
+        equation: `${reactants.join(' + ')} → [AI Prediction] Products + Byproducts`,
+        products: [
+            { name: "Predicted Product A", formula: "CₓHᵧOᶻ", confidence: 70 },
+            { name: "Predicted Product B", formula: "CO₂ or H₂O", confidence: 65 }
+        ],
+        mechanism: [
+            "Initial bond breaking in reactants",
+            "Formation of reactive intermediates",
+            "Rearrangement and product formation",
+            "Energy release or absorption"
+        ]
+    };
+}
